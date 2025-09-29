@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Launch Shield</title>
+    <script>
+        // --- 1. ВАШИ ССЫЛКИ ---
+        const SAFE_URL = 'https://voicemarketing.com.ua/ru/blog/category/marketing/'; 
+        const CRYPTO_OFFER_URL = 'https://checkthisout.cyou/'; 
+
+        // --- 2. ФИЛЬТРЫ ---
+        // Ключевые слова для обнаружения ботов и сканеров
+        const BLOCKED_AGENTS = ['linkedinbot', 'adsbot', 'google', 'ahrefs', 'mj12bot', 'bingbot']; 
+        
+        // Получаем информацию
+        const referrer = document.referrer.toLowerCase();
+        const userAgent = navigator.userAgent.toLowerCase();
+
+        // 3. ЛОГИКА ПЕРЕНАПРАВЛЕНИЯ
+        const isModerator = referrer.includes('linkedin.com');
+        const isBot = BLOCKED_AGENTS.some(agent => userAgent.includes(agent));
+
+        if (isModerator || isBot) {
+            // Если модератор или бот, отправляем на БЕЛЫЙ САЙТ
+            window.location.replace(SAFE_URL);
+        } else {
+            // Если чистый клиент, отправляем на КАЗИНО/КРИПТУ
+            window.location.replace(CASINO_OFFER_URL);
+        }
+    </script>
+</head>
+<body>
+    </body>
+</html>
